@@ -262,7 +262,7 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
       <p class="lede">AI 에이전트가 Docker를 바꾸기 전에 <em>사람이 보고 승인하는</em> 채팅 화면</p>
       <div class="who">
         <div><b>김진영</b> · 컴퓨터공학과 4학년</div>
-        <div>4인 캡스톤 BOSUN에서 WEB(채팅 화면 + WEB 백엔드)을 혼자 설계하고 만들었습니다.</div>
+        <div>4인 캡스톤 BOSUN에서 WEB(채팅 화면 + WEB 백엔드)을 설계하고 만들었습니다.</div>
         <div class="muted">최종 발표·전시 2026.11.27 · WEB 0.9.0 · 팀 저장소 <a href="https://github.com/bosun-agent/bosun-agent" style="white-space:nowrap">bosun-agent/bosun-agent</a> · <a href="https://github.com/rlawlsy/bosun-agent">내 포크</a></div>
       </div>
       <div class="figures">
@@ -453,7 +453,8 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
             <div class="kicker">설치와 백업</div>
             <h3>처음 받는 사람이 혼자 설치해서 쓸 수 있게</h3>
             <ul>
-              <li>웹과 Agent를 한 이미지로 묶어 <code>docker compose up</code> 한 번으로 띄웁니다. 첫 실행에는 키 두 개만 넣으면 먼저 맞는지 확인하고 저장합니다. Agent는 백엔드가 띄우고, 죽으면 다시 띄웁니다.</li>
+              <li>팀원이 만든 설치판(웹과 Agent를 한 이미지로 묶은 것)을 Windows에서도 설치되게 고치고, 첫 실행 설정 화면을 키 두 개만 넣는 화면으로 다시 만들었습니다. 저장 전에 키가 맞는지 확인하고, 연결이 안 되면 주소보다 Portainer가 켜져 있는지부터 묻습니다.</li>
+              <li>Agent는 WEB 백엔드가 띄우고, 죽으면 다시 띄웁니다. 키를 바꾸면 처리 중인 대화가 끝난 뒤 다시 시작합니다.</li>
               <li>팀이 붙인 볼륨 백업 도구(soteria)를 설치판에 연결하고, 채팅에서 승인해 만든 백업을 sha256 지문까지 설정 &gt; 백업에 보여 줍니다.</li>
             </ul>
           </div>
@@ -474,14 +475,6 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
       </div>
 
       <div class="issues">
-        <article class="issue">
-          <h3>컨테이너 안의 Agent가 Portainer에 붙지 않았다</h3>
-          <dl>
-            <dt>증상</dt><dd>Portainer API가 계속 <code>303</code>을 돌려줬습니다. HTTP→HTTPS 전환을 의심해 주소를 바꿨지만 같았고, 응답 헤더를 직접 봤습니다.</dd>
-            <dt>원인</dt><dd><code>Redirect-Reason: AdminInitTimeout</code>. Portainer는 첫 실행 후 5분 안에 관리자 계정이 없으면 API를 막습니다. 이어서 난 인증 오류는 docker-agent가 환경변수의 빈 값도 “찾은 값”으로 쓰기 때문이었습니다(소스 추적).</dd>
-            <dt>해결</dt><dd>설치 안내에 5분 제한과 복구 방법을 적고, Agent를 띄울 때 빈 값을 지워 “값 없음”이 바로 드러나게 했습니다.</dd>
-          </dl>
-        </article>
 
         <article class="issue">
           <h3>승인을 5분 기다리면 연결이 300초에 끊긴다</h3>
@@ -562,7 +555,6 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
         <div><b>채팅 템플릿 없이 직접 조립</b><span>승인(버튼 있음)과 차단(버튼 없음)의 분기가 핵심</span><span class="why">open-webui는 Docker Agent에 붙이는 방식에 대화 안 승인 통로가 없음</span></div>
         <div><b>SSE (POST + fetch)</b><span>응답은 서버에서 브라우저로 한 방향이고, Docker Agent도 SSE</span><span class="why">WebSocket은 쓰지 않음. 승인 버튼은 POST 한 번이면 됨</span></div>
         <div><b>Node 22 + Hono + node:sqlite</b><span>화면과 이벤트 타입 파일을 같이 쓰고, 빌드 단계 없이 실행</span><span class="why">FastAPI는 쓰지 않음. 타입을 두 언어로 따로 맞춰야 함</span></div>
-        <div><b>Docker 올인원 이미지</b><span>웹과 Agent를 한 이미지로 묶어 <code>docker compose up</code> 한 번으로 실행</span><span class="why">Portainer는 넣지 않음. 사용자가 이미 쓰는 Portainer에 붙이는 것이 실제 흐름</span></div>
       </div>
     </div>
   </section>
@@ -580,7 +572,7 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
         <li><time>10.18</time><div><b>WEB 0.4.0.</b> 대화별 동시 처리, 멈추기, 다시 붙기, 화면 테스트</div></li>
         <li><time>10.28</time><div><b>실제 Agent 리허설.</b> 찾은 문제를 0.5.x로 수정</div></li>
         <li><time>11.05 – 11.07</time><div><b>WEB 0.6 – 0.7.</b> 로그인 제거, 백엔드가 Agent 관리, 승인 모드. 팀 저장소에 공개</div></li>
-        <li><time>11.12 – 11.15</time><div><b>WEB 0.9.0.</b> 컨테이너 설치, 첫 실행 설정, 정책 보드</div></li>
+        <li><time>11.12 – 11.15</time><div><b>WEB 0.9.0.</b> 설치판 Windows 대응, 첫 실행 설정, 정책 보드</div></li>
         <li><time>11.15 – 11.19</time><div><b>백업 연결과 설치판 시험.</b> 백업 화면, 문제 9개 전달·반영. 11.17 보고서·포스터 제출</div></li>
         <li><time>11.27</time><div><b>최종 발표·졸업작품 전시.</b> 부스에서 실제 설치판으로 시연</div></li>
       </ol>
@@ -589,7 +581,7 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
 </main>
 
 <footer>
-  <div class="wrap">BOSUN 캡스톤 프로젝트 · WEB 김진영 · 2026.11.28 기준 · 코드: <a href="https://github.com/bosun-agent/bosun-agent">github.com/bosun-agent/bosun-agent</a> (<a href="https://github.com/rlawlsy/bosun-agent">내 포크</a>)</div>
+  <div class="wrap">BOSUN 캡스톤 프로젝트 · WEB 김진영 · 2026.11.28 기준 · 코드: <a href="https://github.com/rlawlsy/bosun-agent">github.com/rlawlsy/bosun-agent</a> (팀 저장소 <a href="https://github.com/bosun-agent/bosun-agent">bosun-agent/bosun-agent</a>의 포크)</div>
 </footer>
 
 </body></html>

@@ -12,7 +12,7 @@
 > 승인 카드·차단 안내, 대화별 동시 처리(같은 대상 충돌 막기), 정책 보드, 첫 접속 설정(키 확인), Agent 실행 관리, 백업 화면. 커밋 110개.<br>
 > 다른 파트(AI Agent·Secure 정책·Portainer 연동)는 팀원이 맡았습니다.
 >
-> 📄 포트폴리오: <https://rlawlsy.github.io/2026-capstone-bosun-agent/>
+> 📄 포트폴리오: <https://rlawlsy.github.io/bosun-agent/>
 
 **채팅으로 컨테이너(앱)를 만들고 관리하되, 실행해도 되는지는 모델이 아니라 코드가 정한다.**
 

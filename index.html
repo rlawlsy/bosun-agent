@@ -99,6 +99,11 @@ p { margin: 0; }
   margin-top: 14px;
 }
 .hero h1 span { color: var(--sea); }
+.brand { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); margin-top: 14px; }
+.brand h1 { margin-top: 0; font-size: clamp(3rem, 7vw, 5rem); }
+.brand img { height: clamp(96px, 12.5vw, 150px); width: auto; flex: none; border-radius: 12px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand img { background: #e4ecef; padding: 6px; } }
+:root[data-theme="dark"] .brand img { background: #e4ecef; padding: 6px; }
 .lede { font-size: 1.2rem; line-height: 1.6; margin-top: 20px; max-width: 30ch; font-weight: 500; }
 .lede em { font-style: normal; color: var(--signal); }
 .who { margin-top: 22px; display: grid; gap: 4px; font-size: 0.95rem; }
@@ -258,7 +263,7 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
   <div class="wrap hero-grid">
     <div>
       <div class="tag">Capstone · 2026.09.24 — 11.27 완료</div>
-      <h1>BOSUN<br><span>WEB</span></h1>
+      <div class="brand"><img src="img/logo.png" width="190" height="233" alt="BOSUN 로고: 안전모를 쓴 선장 얼굴"><h1>BOSUN<br><span>WEB</span></h1></div>
       <p class="lede">AI 에이전트가 Docker를 바꾸기 전에 <em>사람이 보고 승인하는</em> 채팅 화면</p>
       <div class="who">
         <div><b>김진영</b> · 컴퓨터공학과 4학년</div>
@@ -459,8 +464,8 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
             </ul>
           </div>
           <figure>
-            <div class="screen"><img src="img/backup.png" width="768" height="622" alt="설정 > 백업 화면. '지금 백업 (볼륨 데이터)' 목록에 memo_data, mysql_data, redis_data 볼륨 백업이 시각·크기와 함께 있고, 펼친 mysql_data 줄에 파일 이름, sha256 지문, 작업 ID가 보인다."></div>
-            <figcaption>설정 &gt; 백업. 발표 당일 새벽, 실제 설치판으로 시연 시나리오를 돌리며 만든 기록입니다.</figcaption>
+            <div class="screen"><img src="img/backup.png" width="768" height="346" alt="설정 > 백업 화면. '지금 백업 (볼륨 데이터)' 목록에 memo_data, mysql_data, redis_data 볼륨 백업이 시각·크기와 함께 있고, 펼친 mysql_data 줄에 파일 이름, sha256 지문, 작업 ID가 보인다."> 백업 화면. '지금 백업 (볼륨 데이터)' 목록에 memo_data, mysql_data, redis_data 볼륨 백업이 시각·크기와 함께 있고, 펼친 mysql_data 줄에 파일 이름, sha256 지문, 작업 ID가 보인다."></div>
+            <figcaption>설정 &gt; 백업. 발표 당일 새벽 실제 설치판으로 시연 시나리오를 돌리며 만든 백업 기록 중 세 개입니다.</figcaption>
           </figure>
         </div>
       </div>

@@ -4,6 +4,9 @@
 
 - **포트폴리오 페이지**: https://rlawlsy.github.io/2026-capstone-bosun-agent/
 - **코드(팀 저장소)**: https://github.com/bosun-agent/bosun-agent
+- **내 포크**: https://github.com/rlawlsy/bosun-agent
+
+2026-09-24 ~ 11-27(최종 발표·졸업작품 전시) 진행, 11-28 기준으로 정리했습니다.
 
 이 저장소에는 포트폴리오 페이지(`index.html`)와 화면 캡처(`img/`)만 있습니다. 코드는 팀 저장소에 있습니다.
 
@@ -17,5 +20,6 @@
 - **WEB 백엔드**: Agent 스트림 중계, 승인 만료·중복 처리, 감사 기록, Agent 실행 관리
 - **정책 보드**: 작업을 허용·묻기·거부 칸으로 옮겨 Agent 설정에 저장
 - **설치**: 첫 실행 설정 페이지, 웹과 Agent를 한 이미지로 묶은 컨테이너 설치
+- **백업 화면**: 채팅에서 승인해 만든 볼륨 백업을 sha256 지문과 함께 보여 주기
 
 React 19 · TypeScript · Vite · Tailwind CSS · Node 22 · Hono · SQLite · Docker

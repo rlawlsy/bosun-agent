@@ -257,19 +257,19 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="tag">Capstone · 2026.09.24 — 진행 중</div>
+      <div class="tag">Capstone · 2026.09.24 — 11.27 완료</div>
       <h1>BOSUN<br><span>WEB</span></h1>
       <p class="lede">AI 에이전트가 Docker를 바꾸기 전에 <em>사람이 보고 승인하는</em> 채팅 화면</p>
       <div class="who">
         <div><b>김진영</b> · 컴퓨터공학과 4학년</div>
         <div>4인 캡스톤 BOSUN에서 WEB(채팅 화면 + WEB 백엔드)을 혼자 설계하고 만들었습니다.</div>
-        <div class="muted">최종 발표 2026.11.27 · WEB 0.9.0 · <a href="https://github.com/bosun-agent/bosun-agent">github.com/bosun-agent/bosun-agent</a></div>
+        <div class="muted">최종 발표·전시 2026.11.27 · WEB 0.9.0 · 팀 저장소 <a href="https://github.com/bosun-agent/bosun-agent" style="white-space:nowrap">bosun-agent/bosun-agent</a> · <a href="https://github.com/rlawlsy/bosun-agent">내 포크</a></div>
       </div>
       <div class="figures">
-        <div><strong>94</strong><span>내 커밋</span></div>
-        <div><strong>153</strong><span>백엔드 흐름 검사</span></div>
-        <div><strong>81</strong><span>브라우저 화면 검사</span></div>
-        <div><strong>12</strong><span>Agent 실행 관리 검사</span></div>
+        <div><strong>110</strong><span>내 커밋</span></div>
+        <div><strong>162</strong><span>백엔드 흐름 검사</span></div>
+        <div><strong>83</strong><span>브라우저 화면 검사</span></div>
+        <div><strong>13</strong><span>Agent 실행 관리 검사</span></div>
       </div>
     </div>
     <figure>
@@ -449,8 +449,8 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
             </ul>
           </div>
           <figure>
-            <div class="screen"><img src="img/policy.png" width="768" height="640" alt="설정 > 정책 화면. 위에 승인 방식(매번 묻기, 묻지 않기 YOLO), 아래에 허용 2·묻기 22·막기 3 세 칸의 정책 보드. 컨테이너 시작은 허용으로, 컨테이너 목록은 막기로 옮겨 '바뀜' 표시가 붙어 있고, 막기 칸의 두 항목은 자물쇠로 잠겨 있다."></div>
-            <figcaption>설정 &gt; 정책. 옮긴 작업에는 저장 전까지 “바뀜”이 붙습니다. 자물쇠가 달린 작업은 안전 검사 훅이 막는 것이라 옮길 수 없습니다.</figcaption>
+            <div class="screen"><img src="img/policy.png" width="768" height="640" alt="설정 > 정책 화면. 위에 승인 방식(매번 묻기, 묻지 않기 YOLO), 아래에 허용 2·묻기 26·막기 3 세 칸의 정책 보드. 컨테이너 시작은 묻기에서 허용으로, 컨테이너 목록은 허용에서 막기로 옮겨 원래 칸이 함께 표시되고, 아래 줄에 바뀐 것 두 개와 되돌리기, '2개 바뀐 것 저장하고 Agent 다시 시작' 버튼이 있다. 막기 칸의 두 항목은 자물쇠로 잠겨 있다."></div>
+            <figcaption>설정 &gt; 정책. 옮긴 작업에는 원래 칸이 같이 붙고, 아래 줄에 바뀐 것 요약과 되돌리기, 저장 버튼이 고정됩니다. 자물쇠가 달린 작업은 안전 검사 훅이 막는 것이라 옮길 수 없습니다.</figcaption>
           </figure>
         </div>
       </div>
@@ -517,11 +517,63 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
   <section>
     <div class="wrap">
       <div class="sec-head">
+        <div class="tag">Wrap-up · 11.15 – 11.27</div>
+        <h2>마지막 2주: 백업을 화면에, 실제 설치판으로 시험</h2>
+        <p class="muted" style="max-width:66ch">팀이 백업 도구를 붙이고 정책표를 고친 뒤, 웹을 그 기준에 맞추고 실제 설치판으로 시연 시나리오를 끝까지 돌려 봤습니다.</p>
+      </div>
+
+      <div class="work-item">
+        <div class="work-body">
+          <div class="kicker">백업을 화면에서</div>
+          <h3>승인하고 만든 백업을 지문까지 보여 준다</h3>
+          <ul>
+            <li>팀이 볼륨 백업 도구(soteria)를 MCP 도구로 붙였습니다. 설치판 이미지에 그 도구를 넣고, Agent와 정책 훅이 같은 네트워크의 백업 컨테이너를 이름으로 찾게 연결했습니다.</li>
+            <li>설정 &gt; 백업에 채팅에서 승인해 만든 볼륨 백업을 볼륨·시각·크기·파일·sha256 지문과 함께 보여 줍니다. 지문까지 확인된 성공 백업만 올리고, 그 아래에 정시 백업 안내와 삭제 전 설정 기록이 이어집니다.</li>
+            <li>정책 보드·도움말·카드를 11월 13일 정책표 수정본에 맞췄습니다. 컨테이너 안 명령 실행은 잠그고, 스택·볼륨·네트워크 삭제와 지금 백업은 칸을 옮길 수 있게 했습니다.</li>
+          </ul>
+        </div>
+        <figure>
+          <div class="screen"><img src="img/backup.png" width="768" height="640" alt="설정 > 백업 화면. '지금 백업 (볼륨 데이터)' 목록에 memo_data, mysql_data, redis_data 볼륨 백업이 시각·크기와 함께 있고, 펼친 mysql_data 줄에 파일 이름, sha256 지문, 작업 ID가 보인다."></div>
+          <figcaption>설정 &gt; 백업. 발표 당일 새벽, 이 PC에서 실제 설치판으로 시연 시나리오를 돌리며 만든 백업 기록입니다.</figcaption>
+        </figure>
+      </div>
+
+      <div class="checks" style="margin-top:40px">
+        <div class="check">
+          <span class="tag">11.19</span>
+          <h3>끝난 승인 다시 보기</h3>
+          <p>처리 과정의 “승인함”, “거부함”, “자동 승인함” 줄을 누르면 그때 보여 준 카드를 읽기 전용으로 다시 펼칩니다. 무엇을 승인했는지 나중에도 같은 화면으로 확인할 수 있습니다.</p>
+        </div>
+        <div class="check">
+          <span class="tag">11.19</span>
+          <h3>스택과 그 컨테이너는 같은 대상</h3>
+          <p>“web 스택 중지”와 “web-web-1 컨테이너 재시작”은 이름이 달라도 같은 앱입니다. 둘을 같은 대상으로 묶어, 다른 대화에서 먼저 바꾸면 경고하고 나중 승인은 실행하지 않습니다.</p>
+        </div>
+        <div class="check">
+          <span class="tag">11.17 – 11.27</span>
+          <h3>보고서·포스터·발표</h3>
+          <p>최종 보고서의 WEB 부분 원고를 썼습니다. 팀 결론은 “자연어를 관리 인터페이스로 쓰려면, 자연어를 믿지 않는 구조가 먼저 있어야 한다”입니다. 전시 부스용으로 승인 → 차단 → 허용을 보여 주는 1분 시연 대본과 메뉴얼을 만들었습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
         <div class="tag">Findings</div>
         <h2>실제로 붙여 보고 찾은 것</h2>
       </div>
 
       <div class="issues">
+        <article class="issue">
+          <h3>시연 전에 설치판을 웹으로만 써 보고 찾은 것 (11월 19일)</h3>
+          <dl>
+            <dt>상황</dt><dd>팀원이 받는 그대로의 설치판(웹+Agent 컨테이너)을 띄우고, 웹 화면만으로 조회 → 생성 → 백업 → 삭제 시나리오를 돌렸습니다.</dd>
+            <dt>찾은 것</dt><dd>거부한 스택 삭제에서도 그 볼륨이 정시 백업 대상에서 빠졌습니다. 정책 훅이 승인 전에 돌기 때문입니다. “컨테이너 중지” 요청에 AI가 스택 중지를 썼는데, Portainer의 스택 중지는 compose down이라 컨테이너가 지워집니다. 그 밖에 정지된 앱의 볼륨이 백업 대상에서 빠짐, 설치판 자신의 볼륨(키 포함)이 백업 대상에 들어감, 인젝션 문장 변형 통과, 스택 삭제 전 Compose 미보관 등 모두 9개입니다.</dd>
+            <dt>결과</dt><dd>WEB 쪽은 스택 중지 카드에 “멈추면 컨테이너가 지워져요”를 따로 두고(훅 설명이 효과 문장을 덮어써도 남게), 스택과 그 컨테이너를 같은 대상으로 묶었습니다. Agent 쪽 9개는 파일·줄 위치와 함께 담당 팀원에게 전달해 11월 19~23일에 반영됐습니다.</dd>
+          </dl>
+        </article>
         <article class="issue">
           <h3>컨테이너 안의 Agent가 Portainer에 붙지 않았다 (11월 12–15일)</h3>
           <dl>
@@ -621,22 +673,22 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
       </div>
       <div class="checks">
         <div class="check">
-          <strong>153</strong>
+          <strong>162</strong>
           <h3>백엔드 흐름 테스트</h3>
           <p>Agent 소스의 이벤트·차단 문구 모양을 따른 가짜 Docker Agent를 만들고, 승인·거부·만료·정책 거부·훅 차단·멈추기·대화 복원·승인 모드·키 저장까지 API로 확인합니다.</p>
         </div>
         <div class="check">
-          <strong>81</strong>
+          <strong>83</strong>
           <h3>브라우저 화면 테스트</h3>
           <p>실제 Chrome으로 승인, 새로고침 뒤 다시 붙기, 대상이 바뀐 승인, 설정 화면, 360px 화면의 가로 스크롤까지 눌러 봅니다. 이 페이지의 캡처도 이 테스트가 찍었습니다.</p>
         </div>
         <div class="check">
-          <strong>12</strong>
+          <strong>13</strong>
           <h3>Agent 실행 관리 테스트</h3>
           <p>가짜 Agent 실행 파일로 시작, 죽었을 때 다시 띄우기, API 키 저장 뒤 다시 시작, 남은 프로세스 정리를 확인합니다.</p>
         </div>
       </div>
-      <p class="muted" style="margin-top:18px;font-size:0.88rem">2026.11.15에 세 테스트를 모두 다시 실행해 전부 통과했습니다. 이 페이지의 캡처는 그 실행에서 찍었습니다. 가짜 Agent 테스트와 별도로 실제 docker-agent·Portainer·모델로 11월 7일 실행 관리를, 11월 15일 Windows에서 컨테이너 설치를 직접 확인했습니다.</p>
+      <p class="muted" style="margin-top:18px;font-size:0.88rem">2026.11.28에 최종 코드(팀 저장소 main)로 세 테스트를 모두 다시 실행해 전부 통과했습니다. 화면 캡처는 이 테스트들이 찍은 것이고, 백업 화면만 실제 설치판 기록으로 찍었습니다. 가짜 Agent 테스트와 별도로 실제 docker-agent·Portainer·모델로 11월 7일 실행 관리, 11월 15일 Windows 컨테이너 설치, 11월 19일과 27일 설치판 시연 시나리오를 직접 확인했습니다.</p>
     </div>
   </section>
 
@@ -679,7 +731,10 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
         <li><time>11.12</time><div><b>컨테이너 설치.</b> 웹·Agent 올인원 이미지, 첫 실행 설정 페이지. Portainer 303 원인 확인</div></li>
         <li><time>11.14</time><div><b>정책 보드.</b> 허용·묻기·거부를 웹에서 옮기고 저장. 대화창 모델 선택, Portainer 링크</div></li>
         <li><time>11.15</time><div><b>WEB 0.9.0.</b> 설정 화면 정리, Windows에서 컨테이너 설치 확인</div></li>
-        <li class="next"><time>11.27</time><div><b>최종 발표.</b></div></li>
+        <li><time>11.15 – 11.19</time><div><b>백업·정책표 수정본.</b> 설치판에 백업 도구 연결, 설정 &gt; 백업에 지금 백업 기록, 끝난 승인 다시 보기, 스택·컨테이너 같은 대상 묶기</div></li>
+        <li><time>11.17</time><div><b>최종 보고서·포스터 제출.</b> WEB 부분 원고 작성</div></li>
+        <li><time>11.19</time><div><b>설치판 웹 시험.</b> 문제 9개를 Agent 파트에 전달, 11.19–23 반영</div></li>
+        <li><time>11.27</time><div><b>최종 발표·졸업작품 전시.</b> 부스에서 실제 설치판으로 시연</div></li>
       </ol>
     </div>
   </section>
@@ -687,7 +742,7 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
 </main>
 
 <footer>
-  <div class="wrap">BOSUN 캡스톤 프로젝트 · WEB 김진영 · 2026.11.15 기준 · 코드: <a href="https://github.com/bosun-agent/bosun-agent">github.com/bosun-agent/bosun-agent</a></div>
+  <div class="wrap">BOSUN 캡스톤 프로젝트 · WEB 김진영 · 2026.11.28 기준 · 코드: <a href="https://github.com/bosun-agent/bosun-agent">github.com/bosun-agent/bosun-agent</a> (<a href="https://github.com/rlawlsy/bosun-agent">내 포크</a>)</div>
 </footer>
 
 </body></html>

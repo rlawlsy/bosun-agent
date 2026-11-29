@@ -144,7 +144,7 @@ Portainer 대시보드는 관리자 전용이므로 비공개로 둔다.
 <p align="center">
   <img src="assets/readme/screen-backup.png" alt="설정 > 백업 화면. 지금 백업 목록에 memo_data, mysql_data, redis_data 볼륨 백업이 시각·크기와 함께 있고, 펼친 줄에 파일 이름, sha256 지문, 작업 ID가 보인다" width="70%">
 </p>
-<p align="center"><sub>설정 › 백업. 채팅에서 승인해 만든 백업을 sha256 지문·작업 ID까지 보여 준다(발표 당일 실제 설치판 시연 기록 중 세 개).</sub></p>
+<p align="center"><sub>설정 › 백업. 채팅에서 승인해 만든 백업을 sha256 지문·작업 ID까지 보여 준다(실제 설치판 기록 중 세 개).</sub></p>
 
 자세한 안내: [`README-backup.md`](README-backup.md)
 

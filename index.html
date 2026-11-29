@@ -213,7 +213,7 @@ tr:last-child td { border-bottom: 0; }
 .check h3 + p { margin-top: 2px; }
 .shots-3 { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .shots-3 figure { min-width: 0; }
-@media print { .issue, .check, figure, .decision, .timeline li, .stack div, tr { break-inside: avoid; } }
+@media print { .issue, .check, figure, .decision, .timeline li, .stack div, tr { break-inside: avoid; } .sec-head { break-after: avoid; } }
 @media (max-width: 860px) { .shots-3 { grid-template-columns: minmax(0, 1fr); } .shots-3 figure:first-child { max-width: 360px; } }
 .check strong { font-family: var(--mono); font-size: 1.8rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .check p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
@@ -536,7 +536,7 @@ footer { padding-block: 40px 64px; font-size: 0.88rem; color: var(--muted); }
           <p>가짜 Agent 실행 파일로 시작, 죽었을 때 다시 띄우기, 키 저장 뒤 재시작, 남은 프로세스 정리를 확인합니다.</p>
         </div>
       </div>
-      <p class="muted" style="margin-top:18px;font-size:0.88rem">2026.11.28에 최종 코드(팀 저장소 main)로 세 테스트를 다시 실행해 전부 통과했습니다. 화면 캡처는 이 테스트들이 찍은 것이고, 백업 화면만 실제 설치판 기록입니다. 실제 docker-agent·Portainer·모델로도 실행 관리(11.07), Windows 컨테이너 설치(11.15), 설치판 시연 시나리오(11.19, 11.27)를 확인했습니다.</p>
+      <p class="muted" style="margin-top:18px;font-size:0.88rem">2026.11.28 최종 코드로 세 테스트를 다시 돌려 모두 통과했습니다. 실제 docker-agent·Portainer로도 실행 관리, Windows 설치, 시연 시나리오를 확인했습니다. 화면 캡처는 가짜 Agent로 찍었고, 백업 화면만 실제 설치판 기록입니다.</p>
     </div>
   </section>
 
